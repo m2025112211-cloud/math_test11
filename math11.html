@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الصف الخامس - الكسور العشرية</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // تفعيل المفتاح العام (Public Key) الخاص بك
+            emailjs.init("RRCaOpxTMfcupuu6i");
+        })();
+    </script>
+    <style>
+        * { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; box-sizing: border-box; }
+        body { background-color: #f4f7f6; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 850px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 8px solid #3498db; }
+        
+        /* ترويسة الاختبار */
+        .header-info { border-bottom: 2px solid #3498db; margin-bottom: 20px; padding-bottom: 10px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .header-top h2 { margin: 0; color: #2c3e50; font-size: 1.3rem; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-weight: bold; font-size: 1.1rem; color: #555; }
+        
+        /* بيانات الطالب */
+        .student-data { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 25px; background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #ddd; }
+        .student-data div { display: flex; flex-direction: column; gap: 5px; }
+        .student-data label { font-weight: bold; color: #2c3e50; }
+        .student-data input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; }
+
+        .question-block { margin-bottom: 25px; padding: 20px; border: 1px solid #eef2f3; border-radius: 8px; background: #fafbfc; position: relative; }
+        .marks { position: absolute; left: 20px; top: 20px; color: #e67e22; font-weight: bold; font-size: 0.9em; background: #fff; padding: 2px 8px; border: 1px solid #ffe0b2; border-radius: 4px; }
+        .q-title { font-size: 1.15rem; font-weight: bold; color: #2980b9; margin-bottom: 15px; display: block; border-bottom: 1px dashed #d1d8dd; padding-bottom: 10px; }
+        .sub-q { margin: 15px 0; padding-right: 10px; line-height: 1.8; }
+        
+        .options-ltr { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; direction: ltr; }
+        .option-item { background: #fff; border: 1px solid #dcdde1; padding: 12px; border-radius: 6px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .option-item:hover { border-color: #3498db; background: #f0f7ff; }
+        
+        .ltr-row { direction: ltr; text-align: left; display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 1.1rem; font-weight: bold; }
+        
+        input[type="text"] { padding: 8px; border: 1px solid #ced4da; border-radius: 4px; width: 160px; text-align: center; font-weight: bold; color: #2c3e50; outline: none; }
+        .full-input { width: 95% !important; text-align: right !important; margin-top: 8px; }
+        
+        .math-expr { color: #c0392b; }
+        .fraction { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: 0.95em; margin: 0 4px; }
+        .num { border-bottom: 1px solid #333; padding: 0 4px; }
+        .den { padding: 0 4px; }
+        .whole-num { font-size: 1.2rem; margin-right: 2px; font-weight: bold; }
+        
+        .percent-container { display: inline-flex; align-items: center; gap: 8px; direction: ltr; }
+
+        .feedback { display: none; margin-top: 8px; font-size: 0.95rem; font-weight: bold; padding: 8px; border-radius: 4px; }
+        .correct-ans { color: #27ae60; background: #eafaf1; border-right: 4px solid #27ae60; }
+        .wrong-ans { color: #c0392b; background: #fdedec; border-right: 4px solid #c0392b; }
+
+        .submit-btn { display: block; width: 100%; padding: 18px; background: #27ae60; color: white; border: none; border-radius: 8px; font-size: 1.2rem; font-weight: bold; cursor: pointer; margin-top: 30px; transition: 0.3s; }
+        .submit-btn:hover { background: #219150; transform: translateY(-2px); }
+        
+        #result-display { display: none; margin-top: 25px; padding: 25px; border-radius: 10px; text-align: center; font-size: 2rem; font-weight: bold; }
+        .pass { background-color: #d4edda; color: #155724; border: 2px solid #c3e6cb; }
+        .fail { background-color: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-info">
+        <div class="header-top">
+            <h2>اختبار الصف الخامس</h2>
+            <div style="font-weight: bold;">إعداد المعلم: معتز رشيد</div>
+        </div>
+        <div class="info-grid">
+            <div>اختبار الوحدة 6: الكسور العشرية والعمليات عليها</div>
+            <div style="text-align: left;">العلامة الكلية: 20 | الزمن: 45 دقيقة</div>
+        </div>
+    </div>
+
+    <div class="student-data">
+        <div>
+            <label>اسم الطالب الرباعي:</label>
+            <input type="text" id="studentName" placeholder="ضع اسمك هنا">
+        </div>
+        <div>
+            <label>الشعبة:</label>
+            <input type="text" id="studentSection" placeholder="مثال: أ">
+        </div>
+    </div>
+
+    <div class="question-block">
+        <span class="marks">4 علامات</span>
+        <span class="q-title">السؤال الأول: ضع دائرة حول رمز الإجابة الصحيحة في كل مما يأتي:</span>
+        <div class="sub-q">
+            1) القيمة المنزلية للرقم 4 في العدد 3.549 هي:
+            <div class="options-ltr">
+                <label class="option-item"><input type="radio" name="q1" value="a"> a) 4</label>
+                <label class="option-item"><input type="radio" name="q1" value="b"> b) 0.04</label>
+                <label class="option-item"><input type="radio" name="q1" value="c"> c) 0.004</label>
+                <label class="option-item"><input type="radio" name="q1" value="d"> d) 0.4</label>
+            </div>
+            <div class="feedback" id="f_q1"></div>
+        </div>
+        <div class="sub-q">
+            2) يكتب الكسر العشري 2.6 على صورة عدد كسري على النحو:
+            <div class="options-ltr">
+                <label class="option-item"><input type="radio" name="q2" value="a"> a) <span class="whole-num">2</span><span class="fraction"><span class="num">6</span><span class="den">10</span></span></label>
+                <label class="option-item"><input type="radio" name="q2" value="b"> b) <span class="fraction"><span class="num">6</span><span class="den">10</span></span></label>
+                <label class="option-item"><input type="radio" name="q2" value="c"> c) <span class="whole-num">6</span><span class="fraction"><span class="num">2</span><span class="den">10</span></span></label>
+                <label class="option-item"><input type="radio" name="q2" value="d"> d) <span class="whole-num">2</span><span class="fraction"><span class="num">1</span><span class="den">6</span></span></label>
+            </div>
+            <div class="feedback" id="f_q2"></div>
+        </div>
+        <div class="sub-q">
+            3) يقرب العدد 3.86 لأقرب عدد كلي على النحو:
+            <div class="options-ltr">
+                <label class="option-item"><input type="radio" name="q3" value="a"> a) 3.9</label>
+                <label class="option-item"><input type="radio" name="q3" value="b"> b) 3</label>
+                <label class="option-item"><input type="radio" name="q3" value="c"> c) 4</label>
+                <label class="option-item"><input type="radio" name="q3" value="d"> d) 3.8</label>
+            </div>
+            <div class="feedback" id="f_q3"></div>
+        </div>
+        <div class="sub-q">
+            4) الصيغة القياسية لـ (40 + 2 + 0.6 + 0.01 + 0.009) هي:
+            <div class="options-ltr">
+                <label class="option-item"><input type="radio" name="q4" value="a"> a) 24.619</label>
+                <label class="option-item"><input type="radio" name="q4" value="b"> b) 42.916</label>
+                <label class="option-item"><input type="radio" name="q4" value="c"> c) 4.691</label>
+                <label class="option-item"><input type="radio" name="q4" value="d"> d) 42.619</label>
+            </div>
+            <div class="feedback" id="f_q4"></div>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <span class="marks">4 علامات</span>
+        <span class="q-title">السؤال الثاني: جد ناتج ما يلي:</span>
+        <div class="sub-q"><div class="ltr-row"><span class="math-expr">7.396 + 1.934 = </span><input type="text" id="q2_1" placeholder="ضع الناتج هنا"></div><div class="feedback" id="f_q2_1"></div></div>
+        <div class="sub-q"><div class="ltr-row"><span class="math-expr">3.485 - 1.720 = </span><input type="text" id="q2_2" placeholder="ضع الناتج هنا"></div><div class="feedback" id="f_q2_2"></div></div>
+        <div class="sub-q"><div class="ltr-row"><span class="math-expr">5.3 × 100 = </span><input type="text" id="q2_3" placeholder="ضع الناتج هنا"></div><div class="feedback" id="f_q2_3"></div></div>
+        <div class="sub-q"><div class="ltr-row"><span class="math-expr">213.6 ÷ 1000 = </span><input type="text" id="q2_4" placeholder="ضع الناتج هنا"></div><div class="feedback" id="f_q2_4"></div></div>
+    </div>
+
+    <div class="question-block">
+        <span class="marks">3 علامات</span>
+        <span class="q-title">السؤال الثالث: اختر الإشارة المناسبة (> ، < ، =) في المربع:</span>
+        <div class="sub-q">1) <span class="math-expr">3.9</span> <select id="q3_1"><option value="">إختر</option><option value="<"><</option><option value=">">></option><option value="=">=</option></select> <span class="math-expr">3.95</span><div class="feedback" id="f_q3_1"></div></div>
+        <div class="sub-q">2) <span class="fraction"><span class="num">7</span><span class="den">10</span></span> <select id="q3_2"><option value="">إختر</option><option value=">">></option><option value="<"><</option><option value="=">=</option></select> <span class="math-expr">0.07</span><div class="feedback" id="f_q3_2"></div></div>
+        <div class="sub-q">3) <span class="math-expr">8.406</span> <select id="q3_3"><option value="">إختر</option><option value="<"><</option><option value=">">></option><option value="=">=</option></select> <span class="math-expr">23.7</span><div class="feedback" id="f_q3_3"></div></div>
+    </div>
+
+    <div class="question-block">
+        <span class="marks">6 علامات</span>
+        <span class="q-title">السؤال الرابع:</span>
+        <div class="sub-q">1) اكتب العدد 5.437 بالصيغة اللفظية:<br><input type="text" id="q4_1" class="full-input" placeholder="ضع الناتج هنا"><div class="feedback" id="f_q4_1"></div></div>
+        <div class="sub-q">2) اكتب الكسر <span class="fraction"><span class="num">3</span><span class="den">4</span></span> على صورة كسر عشري:<br><input type="text" id="q4_2" placeholder="ضع الناتج هنا"><div class="feedback" id="f_q4_2"></div></div>
+        <div class="sub-q">3) قدر ناتج الجمع فيما يلي لأقرب جزء من عشرة:<br><span class="math-expr">4.32 + 1.09 ≈ </span> <input type="text" id="q4_3" placeholder="ضع الناتج هنا"><div class="feedback" id="f_q4_3"></div></div>
+    </div>
+
+    <div class="question-block">
+        <span class="marks">3 علامات</span>
+        <span class="q-title">السؤال الخامس:</span>
+        <p>في مشتل 100 شتلة خيار أثمرت منها 64 شتلة، أحسب النسبة المئوية لكل من:</p>
+        <div class="sub-q">1) الشتلات المثمرة: <div class="percent-container"><input type="text" id="q5_1" placeholder="ضع الناتج هنا"><span>%</span></div><div class="feedback" id="f_q5_1"></div></div>
+        <div class="sub-q">2) الشتلات غير المثمرة: <div class="percent-container"><input type="text" id="q5_2" placeholder="ضع الناتج هنا"><span>%</span></div><div class="feedback" id="f_q5_2"></div></div>
+    </div>
+
+    <div id="result-display"></div>
+    <button class="submit-btn" id="submitBtn" onclick="checkAnswers()">تسليم الاختبار وإظهار النتيجة</button>
+</div>
+
+<script>
+function checkAnswers() {
+    let studentName = document.getElementById('studentName').value;
+    let studentSection = document.getElementById('studentSection').value;
+
+    if (!studentName || !studentSection) {
+        alert("يرجى إدخال اسمك وشعبتك قبل التسليم");
+        return;
+    }
+
+    let score = 0;
+    const model = {
+        q1: { ans: "b", txt: "0.04", w: 1 }, q2: { ans: "a", txt: "2 و 6/10", w: 1 }, q3: { ans: "c", txt: "4", w: 1 }, q4: { ans: "d", txt: "42.619", w: 1 },
+        q2_1: { ans: ["9.33", "9.330"], txt: "9.33 أو 9.330", w: 1 }, q2_2: { ans: "1.765", txt: "1.765", w: 1 }, q2_3: { ans: "530", txt: "530", w: 1 }, q2_4: { ans: "0.2136", txt: "0.2136", w: 1 },
+        q3_1: { ans: "<", txt: "<", w: 1 }, q3_2: { ans: ">", txt: ">", w: 1 }, q3_3: { ans: "<", txt: "<", w: 1 },
+        q4_1: { ans: "خمسة", txt: "خمسة وأربعمئة وسبعة وثلاثون من ألف", w: 2 }, q4_2: { ans: "0.75", txt: "0.75", w: 2 }, q4_3: { ans: "5.4", txt: "5.4", w: 2 },
+        q5_1: { ans: "64", txt: "64", w: 1.5 }, q5_2: { ans: "36", txt: "36", w: 1.5 }
+    };
+
+    for (let key in model) {
+        let user = "", isCorrect = false;
+        if (['q1', 'q2', 'q3', 'q4'].includes(key)) {
+            user = document.querySelector(`input[name="${key}"]:checked`)?.value || "";
+            if (user === model[key].ans) isCorrect = true;
+        } else {
+            user = document.getElementById(key).value.trim();
+            if (key === "q2_1") {
+                if (model[key].ans.includes(user) && user !== "") isCorrect = true;
+            } else if (key === "q4_1") {
+                if (user.includes("خمسة") || user.includes("خمسه")) isCorrect = true;
+            } else {
+                if (user === model[key].ans) isCorrect = true;
+            }
+        }
+        if (isCorrect) score += model[key].w;
+        let f = document.getElementById("f_" + key);
+        f.style.display = "block";
+        f.className = "feedback " + (isCorrect ? "correct-ans" : "wrong-ans");
+        f.innerHTML = isCorrect ? "✓ إجابة صحيحة" : `✗ الإجابة الصحيحة: ${model[key].txt}`;
+    }
+
+    const d = document.getElementById('result-display');
+    d.style.display = "block";
+    d.className = score >= 10 ? "pass" : "fail";
+    d.innerHTML = `العلامة النهائية: ${score} من 20`;
+    
+    // إرسال البيانات للمعلم باستخدام الرموز الخاصة بك
+    sendResultToTeacher(studentName, studentSection, score);
+
+    document.getElementById('submitBtn').disabled = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function sendResultToTeacher(name, section, score) {
+    const serviceID = 'service_abcd123'; // الـ Service ID الخاص بك
+    const templateID = 'template_m2z00ko'; // الـ Template ID الخاص بك
+
+    const templateParams = {
+        student_name: name,
+        student_section: section,
+        score: score + " / 20"
+    };
+
+    emailjs.send(serviceID, templateID, templateParams)
+        .then(function(response) {
+           console.log('تم الإرسال بنجاح!', response.status, response.text);
+        }, function(error) {
+           console.log('فشل الإرسال...', error);
+        });
+}
+</script>
+</body>
+</html>
